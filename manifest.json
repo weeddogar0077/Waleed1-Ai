@@ -1,0 +1,11 @@
+
+{
+  "name": "WEED AI",
+  "short_name": "WEED AI",
+  "description": "My Personal AI Assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "orientation": "portrait"
+}
