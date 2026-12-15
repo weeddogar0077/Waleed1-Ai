@@ -1,1 +1,80 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEED AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#07111f;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+ padding:25px 15px;
+}
+h1{color:#00e5ff;margin-top:35px}
+.circle{
+ width:190px;height:190px;
+ border:3px solid #00e5ff;
+ border-radius:50%;
+ margin:50px auto 25px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 35px #00bcd4;
+ font-size:65px;
+}
+button{
+ background:#00cfe8;
+ color:#00121b;
+ border:0;
+ padding:15px 25px;
+ border-radius:30px;
+ font-size:17px;
+ margin:10px;
+}
+#reply{
+ margin:25px auto;
+ max-width:450px;
+ line-height:1.7;
+}
+</style>
+</head>
+<body>
+<h1>WEED AI</h1>
+<p>Your Personal AI Assistant</p>
+
+<div class="circle">🤖</div>
+
+<button onclick="listen()">🎤 Speak</button>
+<button onclick="speak('Assalam o Alaikum! Main WEED AI hoon.')">🔊 Test Voice</button>
+
+<div id="reply">Assalam o Alaikum! How can I help you?</div>
+
+<script>
+function speak(text){
+ document.getElementById("reply").innerText=text;
+ let msg=new SpeechSynthesisUtterance(text);
+ msg.lang="ur-PK";
+ speechSynthesis.speak(msg);
+}
+function listen(){
+ const SpeechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  speak("Please open this app in Chrome.");
+  return;
+ }
+ let recognition=new SpeechRecognition();
+ recognition.lang="ur-PK";
+ recognition.onresult=function(e){
+  let text=e.results[0][0].transcript;
+  speak("Aap ne kaha: "+text);
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
